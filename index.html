@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloop: Faith Notes. Every moment deserves a loop</title>
+<meta name="description" content="Bloop records sermons, meetings and conversations, then gives you a full transcript, a short summary with action items and flashcards, the Scripture references, and answers to your questions.">
+<meta name="theme-color" content="#FAF5EC">
+<link rel="canonical" href="https://bloopfaithnotes.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloop">
+<meta property="og:title" content="Bloop: Faith Notes. Every moment deserves a loop">
+<meta property="og:description" content="Record a sermon on Sunday or a meeting on Monday. Bloop gives you the transcript, a summary, flashcards and the Scripture.">
+<meta property="og:url" content="https://bloopfaithnotes.app/">
+<meta property="og:image" content="https://bloopfaithnotes.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The bloop. wordmark and the line: Every moment deserves a loop.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/plus-jakarta-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --cream: #FAF5EC;
+    --cream-deep: #F5EDDC;
+    --surface: #FFFFFF;
+    --navy: #1E2A4A;
+    --navy-soft: #4A5470;   /* muted text: 6.9:1 on cream */
+    --coral: #E8896C;
+    --on-coral: #4A1B0C;    /* the app's text-on-coral */
+    --mint: #88B894;
+    --amber: #D4A574;
+    --purple: #B8A9D9;
+    --radius: 28px;
+    --clay: 0 14px 30px -12px rgba(30, 42, 74, .18), 0 3px 8px rgba(30, 42, 74, .05), inset 0 2px 0 #fff, inset 0 -4px 10px rgba(30, 42, 74, .04);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--navy); font: 400 1.0625rem/1.6 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; font-weight: 700; letter-spacing: -.02em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 12px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 44px 0; }
+  .eyebrow { font-weight: 600; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-soft); margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.75rem, 5vw, 2.5rem); margin-bottom: 12px; }
+  .section-lead { color: var(--navy-soft); max-width: 36em; }
+
+  /* Header */
+  .site-header { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
+  .logo { font-weight: 700; font-size: 1.875rem; letter-spacing: -.03em; text-decoration: none; padding: 4px 0; }
+  .logo span { color: var(--coral); }
+  .nav-link { font-weight: 600; text-decoration: none; padding: 12px 16px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-link:hover { background: var(--cream-deep); }
+
+  /* Hero */
+  .hero { display: grid; gap: 40px; padding: 40px 0 24px; align-items: center; }
+  .hero h1 { font-size: clamp(2.5rem, 9vw, 4.25rem); margin-bottom: 20px; }
+  .hero h1 .loop { color: var(--on-coral); background: linear-gradient(transparent 62%, rgba(232, 137, 108, .45) 62%); }
+  .hero .lead { font-size: 1.1875rem; color: var(--navy-soft); max-width: 30em; margin-bottom: 28px; }
+
+  /* TODO(launch): swap this button for Apple's official "Download on the App Store" badge
+     (from Apple's marketing resources) and point href at the real App Store URL. */
+  .store-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 26px 12px 18px; border-radius: 20px; background: var(--coral); color: var(--on-coral); text-decoration: none; font-weight: 700; font-size: 1.0625rem; box-shadow: 0 12px 24px -10px rgba(232, 137, 108, .9), inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 6px rgba(74, 27, 12, .12); transition: transform .15s ease; }
+  .store-btn:hover { transform: translateY(-2px); }
+  .store-btn:active { transform: translateY(1px); }
+  .store-btn svg { flex: none; }
+  .store-btn small { display: block; font-weight: 600; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  .store-note { margin-top: 12px; font-size: .9375rem; color: var(--navy-soft); }
+
+  .phone { border-radius: 40px; border: 8px solid var(--surface); background: var(--surface); box-shadow: 0 30px 60px -24px rgba(30, 42, 74, .35), 0 6px 14px rgba(30, 42, 74, .06); overflow: hidden; }
+  .phone img { border-radius: 32px; }
+  .hero .phone { width: min(300px, 78vw); margin: 0 auto; }
+
+  /* Features */
+  .cards { display: grid; gap: 16px; margin-top: 32px; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--clay); display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; align-content: start; }
+  .card > * { grid-column: 2; justify-self: start; }
+  .card > .icon { grid-column: 1; grid-row: 1 / span 3; }
+  .card h3 { font-size: 1.1875rem; margin: 10px 0 4px; }
+  .card p { color: var(--navy-soft); }
+  .icon { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; }
+  .icon svg { width: 24px; height: 24px; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .t-coral { background: rgba(232, 137, 108, .22); }
+  .t-mint { background: rgba(136, 184, 148, .28); }
+  .t-navy { background: rgba(30, 42, 74, .12); }
+  .t-amber { background: rgba(212, 165, 116, .30); }
+  .t-purple { background: rgba(184, 169, 217, .35); }
+  .tag { display: inline-block; margin-top: 10px; font-size: .8125rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--cream-deep); color: var(--navy); }
+
+  /* Recording types */
+  .types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; padding: 0; list-style: none; }
+  .type { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: 22px; padding: 14px 16px; box-shadow: var(--clay); font-weight: 600; }
+  .type .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: 0 0 0 6px var(--ring); }
+  .d-sermon { background: var(--coral); --ring: rgba(232, 137, 108, .2); }
+  .d-conversation { background: var(--mint); --ring: rgba(136, 184, 148, .25); }
+  .d-meeting { background: var(--navy); --ring: rgba(30, 42, 74, .12); }
+  .d-interview { background: var(--amber); --ring: rgba(212, 165, 116, .28); }
+  .d-reflection { background: var(--purple); --ring: rgba(184, 169, 217, .32); }
+  .d-quick { background: #F2B8A5; --ring: rgba(242, 184, 165, .3); }
+
+  /* Gallery */
+  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(250px, 66vw); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 20px 36px; margin: 0 -20px; list-style: none; }
+  .gallery li { scroll-snap-align: center; }
+  .gallery figcaption { margin-top: 16px; font-weight: 600; text-align: center; }
+  .gallery figcaption span { display: block; font-weight: 400; color: var(--navy-soft); font-size: .9375rem; }
+  figure { margin: 0; }
+
+  /* Pricing */
+  .plans { display: grid; gap: 16px; margin-top: 32px; }
+  .plan { background: var(--surface); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--clay); position: relative; }
+  .plan.featured { box-shadow: var(--clay), 0 0 0 3px var(--coral); }
+  .plan h3 { font-size: 1.375rem; }
+  .price { margin: 12px 0 2px; font-size: 2.25rem; font-weight: 700; letter-spacing: -.02em; }
+  .price small { font-size: 1rem; font-weight: 600; color: var(--navy-soft); letter-spacing: 0; }
+  .price-alt { color: var(--navy-soft); font-size: .9375rem; min-height: 1.6em; }
+  .plan ul { list-style: none; margin: 20px 0 0; padding: 20px 0 0; border-top: 2px dashed var(--cream-deep); display: grid; gap: 10px; }
+  .plan li { padding-left: 30px; position: relative; }
+  .plan li::before { content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: rgba(136, 184, 148, .35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%231E2A4A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; }
+  .packs { margin-top: 20px; background: var(--cream-deep); border-radius: 22px; padding: 20px 24px; }
+  .packs strong { font-weight: 700; }
+  .fine { margin-top: 14px; font-size: .875rem; color: var(--navy-soft); }
+
+  /* Closing + footer */
+  .closing { text-align: center; background: var(--surface); border-radius: 36px; padding: 48px 24px; box-shadow: var(--clay); }
+  .closing h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin-bottom: 12px; }
+  .closing p { color: var(--navy-soft); margin-bottom: 28px; }
+  .site-footer { padding: 40px 0 56px; color: var(--navy-soft); font-size: .9375rem; }
+  .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 -12px 12px; }
+  .site-footer nav a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 4px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
+
+  @media (min-width: 720px) {
+    section { padding: 72px 0; }
+    .card { display: block; padding: 24px; }
+    .card h3 { margin: 16px 0 6px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .types { grid-template-columns: repeat(3, 1fr); }
+    .plans { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  }
+  @media (min-width: 960px) {
+    .hero { grid-template-columns: 1.15fr 1fr; padding-top: 64px; }
+    .hero .phone { width: 320px; }
+    .cards { grid-template-columns: repeat(6, 1fr); }
+    .cards .card { grid-column: span 2; }
+    .cards .card:nth-child(n+4) { grid-column: span 3; }
+    .gallery { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0; padding: 36px 40px 0; gap: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+    .store-btn:hover, .store-btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Bloop home">bloop<span>.</span></a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Bloop: Faith Notes</p>
+        <h1 id="hero-title">Every moment deserves a <span class="loop">loop</span></h1>
+        <p class="lead">Record a sermon on Sunday or a meeting on Monday. Bloop turns each one into a full transcript, a short summary, flashcards and the Scripture, so nothing you heard slips away.</p>
+        <!-- TODO(launch): replace this button with Apple's official "Download on the App Store" badge
+             and change href to the real App Store link. Do not redraw Apple's artwork. -->
+        <a class="store-btn" href="#app-store-link-coming-soon">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span><small>Coming soon</small>to the App Store</span>
+        </a>
+        <p class="store-note">For iPhone. Free to start: 4 hours of recording a month.</p>
+      </div>
+      <div class="phone">
+        <img src="img/01-home.webp" width="600" height="1304" fetchpriority="high"
+             alt="The Bloop home screen: a big coral Tap to record button, six recording types, and the latest recording.">
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <p class="eyebrow">What Bloop does</p>
+      <h2 class="section-title" id="features-title">Tap record. Bloop does the rest.</h2>
+      <p class="section-lead">One soft, simple app for Sunday and the rest of the week.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="icon t-coral"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+          <h3>Record</h3>
+          <p>One tap and you’re recording. Bloop keeps going through calls, a locked screen and AirPods. Type notes as you listen.</p>
+        </article>
+        <article class="card">
+          <div class="icon t-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></svg></div>
+          <h3>Full transcript</h3>
+          <p>Every word, written out, so you can find that one line again.</p>
+        </article>
+        <article class="card">
+          <div class="icon t-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></div>
+          <h3>AI summary</h3>
+          <p>The main points and key themes, plus action items and flashcards to help it stick.</p>
+        </article>
+        <article class="card">
+          <div class="icon t-purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg></div>
+          <h3>Scripture, pulled out</h3>
+          <p>The verses a sermon mentions, gathered in one place with the passage ready to read.</p>
+        </article>
+        <article class="card">
+          <div class="icon t-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M9 10.5h6M9 13.5h4"/></svg></div>
+          <h3>Ask Bloop</h3>
+          <p>Ask a question about a recording, like “What did he say about the valley?”, and get an answer that points to the moment.</p>
+          <span class="tag">On Pro and Max</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="types" aria-labelledby="types-title">
+      <p class="eyebrow">Six recording types</p>
+      <h2 class="section-title" id="types-title">For Sunday, and for Monday too</h2>
+      <p class="section-lead">Pick a type when you record, and each one gets its own color in your library.</p>
+      <ul class="types">
+        <li class="type"><span class="dot d-sermon" aria-hidden="true"></span>Sermon</li>
+        <li class="type"><span class="dot d-conversation" aria-hidden="true"></span>Conversation</li>
+        <li class="type"><span class="dot d-meeting" aria-hidden="true"></span>Meeting</li>
+        <li class="type"><span class="dot d-interview" aria-hidden="true"></span>Interview</li>
+        <li class="type"><span class="dot d-reflection" aria-hidden="true"></span>Reflection</li>
+        <li class="type"><span class="dot d-quick" aria-hidden="true"></span>Quick Note</li>
+      </ul>
+    </section>
+
+    <section id="look" aria-labelledby="look-title">
+      <p class="eyebrow">A closer look</p>
+      <h2 class="section-title" id="look-title">From the pew to your pocket</h2>
+      <ul class="gallery" tabindex="0" aria-label="App screens. Scroll sideways on small screens to see all three.">
+        <li><figure>
+          <div class="phone"><img src="img/03-live-recording.webp" width="600" height="1304" loading="lazy" decoding="async"
+            alt="A sermon recording 27 minutes in, with timestamped live notes typed underneath."></div>
+          <figcaption>Live notes<span>Typed while you listen, stamped to the minute.</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="phone"><img src="img/04-summary.webp" width="600" height="1304" loading="lazy" decoding="async"
+            alt="The summary of a sermon called The Lord is my shepherd: key themes and the Scripture, Psalm 23:1."></div>
+          <figcaption>Summary and Scripture<span>Key themes, plus the verses mentioned.</span></figcaption>
+        </figure></li>
+        <li><figure>
+          <div class="phone"><img src="img/06-ask-bloop.webp" width="600" height="1304" loading="lazy" decoding="async"
+            alt="Ask Bloop answering the question What did he say about the valley, with tappable timestamps."></div>
+          <figcaption>Ask Bloop<span>Answers that jump to the moment.</span></figcaption>
+        </figure></li>
+      </ul>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="section-title" id="pricing-title">Start free. Grow when you need to.</h2>
+      <p class="section-lead">No weekly plans and no trial tricks. Typed notes are always free. Yearly plans are about 3 months free.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <p class="price-alt">Free to start</p>
+          <ul>
+            <li>4 hours of recording a month</li>
+            <li>Transcripts, summaries, flashcards and Scripture</li>
+            <li>Unlimited typed notes</li>
+          </ul>
+        </article>
+        <article class="plan featured">
+          <h3>Pro</h3>
+          <p class="price">$16.99<small> / month</small></p>
+          <p class="price-alt">or $149.99 a year</p>
+          <ul>
+            <li>20 hours of recording a month</li>
+            <li>100 Ask Bloop questions a month</li>
+            <li>Speaker labels</li>
+            <li>Everything in Free</li>
+          </ul>
+        </article>
+        <article class="plan">
+          <h3>Max</h3>
+          <p class="price">$29.99<small> / month</small></p>
+          <p class="price-alt">or $269.99 a year</p>
+          <ul>
+            <li>50 hours of recording a month</li>
+            <li>150 Ask Bloop questions a month</li>
+            <li>Speaker labels</li>
+            <li>Everything in Free</li>
+          </ul>
+        </article>
+      </div>
+      <p class="packs"><strong>Need more time?</strong> Extra hour packs start at $1.49. The price depends on your plan, and bought hours never expire.</p>
+      <p class="fine">US prices; may vary by country. The App Store shows your local price before you buy.</p>
+    </section>
+
+    <section aria-labelledby="closing-title">
+      <div class="closing">
+        <h2 id="closing-title">Coming soon to iPhone</h2>
+        <p>Record your first sermon, meeting or quiet reflection the day Bloop lands.</p>
+        <!-- TODO(launch): replace with Apple's official App Store badge and the real link (same as the hero button). -->
+        <a class="store-btn" href="#app-store-link-coming-soon">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span><small>Coming soon</small>to the App Store</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="https://owenluu.github.io/bloop-privacy/support.html">Support</a>
+      <a href="https://owenluu.github.io/bloop-privacy/terms.html">Terms</a>
+      <a href="https://owenluu.github.io/bloop-privacy/">Privacy</a>
+      <a href="mailto:support@hellobloop.app">support@hellobloop.app</a>
+    </nav>
+    <p>© 2026 Bloop Faith Notes LLC</p>
+  </footer>
+</div>
+</body>
+</html>
