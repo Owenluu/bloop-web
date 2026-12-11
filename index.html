@@ -67,8 +67,11 @@
   .hero h1 .loop { color: var(--on-coral); background: linear-gradient(transparent 62%, rgba(232, 137, 108, .45) 62%); }
   .hero .lead { font-size: 1.1875rem; color: var(--navy-soft); max-width: 30em; margin-bottom: 28px; }
 
-  /* TODO(launch): swap this button for Apple's official "Download on the App Store" badge
-     (from Apple's marketing resources) and point href at the real App Store URL. */
+  /* Apple's badge, unaltered and never animated. 56px tall (min 40px); the 7px above and below is
+     half the 14px clear space, the rest comes from the margins around it. The box keeps the old
+     button's 70.375px height so nothing around it moves. */
+  .store-badge { display: inline-flex; align-items: center; height: 70.375px; vertical-align: top; }
+  .store-badge img { height: 56px; width: auto; }
   .store-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 26px 12px 18px; border-radius: 20px; background: var(--coral); color: var(--on-coral); text-decoration: none; font-weight: 700; font-size: 1.0625rem; box-shadow: 0 12px 24px -10px rgba(232, 137, 108, .9), inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 6px rgba(74, 27, 12, .12); transition: transform .15s ease; }
   .store-btn:hover { transform: translateY(-2px); }
   .store-btn:active { transform: translateY(1px); }
@@ -108,7 +111,7 @@
   .d-quick { background: #F2B8A5; --ring: rgba(242, 184, 165, .3); }
 
   /* Gallery */
-  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(250px, 66vw); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 20px 36px; margin: 0 -20px; list-style: none; }
+  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(250px, 66vw); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px calc((100% + 40px - min(250px, 66vw)) / 2) 36px; margin: 0 -20px; list-style: none; }
   .gallery li { scroll-snap-align: center; }
   .gallery figcaption { margin-top: 16px; font-weight: 600; text-align: center; }
   .gallery figcaption span { display: block; font-weight: 400; color: var(--navy-soft); font-size: .9375rem; }
@@ -134,9 +137,12 @@
   .closing h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin-bottom: 12px; }
   .closing p { color: var(--navy-soft); margin-bottom: 28px; }
   .site-footer { padding: 40px 0 56px; color: var(--navy-soft); font-size: .9375rem; }
+  .site-footer .legal { margin-top: 8px; font-size: .8125rem; }
   .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 -12px 12px; }
   .site-footer nav a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 4px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; }
 
+  /* Narrowest phones: one column so "Conversation" can't widen the page and push the hero phone off-center. */
+  @media (max-width: 359px) { .types { grid-template-columns: 1fr; } }
   @media (min-width: 720px) {
     section { padding: 72px 0; }
     .card { display: block; padding: 24px; }
@@ -173,11 +179,8 @@
         <p class="eyebrow">Bloop: Faith Notes</p>
         <h1 id="hero-title">Every moment deserves a <span class="loop">loop</span></h1>
         <p class="lead">Record a sermon on Sunday or a meeting on Monday. Bloop turns each one into a full transcript, a short summary, flashcards and the Scripture, so nothing you heard slips away.</p>
-        <!-- TODO(launch): replace this button with Apple's official "Download on the App Store" badge
-             and change href to the real App Store link. Do not redraw Apple's artwork. -->
-        <a class="store-btn" href="#app-store-link-coming-soon">
-          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span><small>Coming soon</small>to the App Store</span>
+        <a class="store-badge" href="https://apps.apple.com/app/id6768775123">
+          <img src="img/app-store-badge.svg" width="168" height="56" alt="Download on the App Store">
         </a>
         <p class="store-note">For iPhone. Free to start: 4 hours of recording a month.</p>
       </div>
@@ -303,10 +306,10 @@
       <div class="closing">
         <h2 id="closing-title">Coming soon to iPhone</h2>
         <p>Record your first sermon, meeting or quiet reflection the day Bloop lands.</p>
-        <!-- TODO(launch): replace with Apple's official App Store badge and the real link (same as the hero button). -->
-        <a class="store-btn" href="#app-store-link-coming-soon">
+        <!-- Apple allows one App Store badge per layout: the hero has it, so this stays Bloop's own button. -->
+        <a class="store-btn" href="https://apps.apple.com/app/id6768775123">
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span><small>Coming soon</small>to the App Store</span>
+          <span><small>Free to start</small>on the App Store</span>
         </a>
       </div>
     </section>
@@ -320,6 +323,7 @@
       <a href="mailto:support@hellobloop.app">support@hellobloop.app</a>
     </nav>
     <p>© 2026 Bloop Faith Notes LLC</p>
+    <p class="legal">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
   </footer>
 </div>
 </body>
